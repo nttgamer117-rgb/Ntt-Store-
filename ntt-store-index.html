@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NTT Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #f4f6f8;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    button {
+      background: #ff5722;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #cart {
+      position: fixed;
+      right: 10px;
+      top: 70px;
+      width: 260px;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    }
+
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 5px 0;
+    }
+
+    .checkout {
+      background: green;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    footer {
+      text-align: center;
+      background: #111;
+      color: white;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  🛒 NTT Grocery & Shoes Store 👟
+</header>
+
+<div class="products">
+
+  <div class="card">
+    Rice ₹50
+    <br><br>
+    <button onclick="add('Rice',50)">Add</button>
+  </div>
+
+  <div class="card">
+    Milk ₹60
+    <br><br>
+    <button onclick="add('Milk',60)">Add</button>
+  </div>
+
+  <div class="card">
+    Running Shoes ₹999
+    <br><br>
+    <button onclick="add('Shoes',999)">Add</button>
+  </div>
+
+  <div class="card">
+    Sports Shoes ₹1299
+    <br><br>
+    <button onclick="add('Sports Shoes',1299)">Add</button>
+  </div>
+
+</div>
+
+<div id="cart">
+  <h3>🛒 Cart</h3>
+  <ul id="items"></ul>
+  <h4>Total ₹<span id="total">0</span></h4>
+
+  <input placeholder="Your Name">
+  <input placeholder="Phone Number">
+  <input placeholder="Address">
+
+  <button class="checkout" onclick="order()">Place Order</button>
+</div>
+
+<footer>
+  📞 9876543210 | 📧 nttstore@gmail.com
+</footer>
+
+<script>
+  let total = 0;
+
+  function add(name, price) {
+    let li = document.createElement("li");
+    li.innerText = name + " - ₹" + price;
+    document.getElementById("items").appendChild(li);
+
+    total += price;
+    document.getElementById("total").innerText = total;
+  }
+
+  function order() {
+    alert("✅ Order Placed Successfully!");
+  }
+</script>
+
+</body>
+</html>
